@@ -20,6 +20,12 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   metadataBase: new URL(SITE_CONFIG.url),
+  manifest: "/manifest.json",
+  appleWebApp: {
+    title: "Atomic Habits",
+    statusBarStyle: "black-translucent",
+    capable: true,
+  },
   openGraph: {
     title: SITE_CONFIG.name,
     description: SITE_CONFIG.description,

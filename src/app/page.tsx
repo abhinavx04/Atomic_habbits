@@ -19,7 +19,7 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { type: "spring", ...SPRING_GENTLE } },
+  visible: { opacity: 1, y: 0, transition: { type: "spring" as const, ...SPRING_GENTLE } },
 };
 
 function FeatureCard({ icon: Icon, title, description, delay = 0 }: { icon: any, title: string, description: string, delay?: number }) {
@@ -28,7 +28,7 @@ function FeatureCard({ icon: Icon, title, description, delay = 0 }: { icon: any,
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px" }}
-      transition={{ type: "spring", ...SPRING_GENTLE, delay }}
+      transition={{ type: "spring" as const, ...SPRING_GENTLE, delay }}
       className="flex flex-col gap-4 p-8 rounded-3xl bg-surface border border-border hover:border-accent/50 transition-colors group"
     >
       <div className="w-12 h-12 rounded-2xl bg-bg flex items-center justify-center border border-border group-hover:border-accent/30 group-hover:bg-accent/10 transition-all">
@@ -112,7 +112,7 @@ export default function LandingPage() {
         <motion.div 
           initial={{ opacity: 0, x: 100, rotateY: -10 }}
           animate={{ opacity: 1, x: 0, rotateY: 0 }}
-          transition={{ type: "spring", ...SPRING_GENTLE, delay: 0.3 }}
+          transition={{ type: "spring" as const, ...SPRING_GENTLE, delay: 0.3 }}
           className="flex-1 w-full max-w-2xl lg:max-w-none perspective-[1000px] z-10"
         >
           <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-accent/10 bg-surface group flex items-center justify-center min-h-[400px]">

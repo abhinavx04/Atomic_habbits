@@ -35,7 +35,7 @@ export function RightSidebar() {
         <div className="bg-surface border border-border p-4 rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm">
           <Trophy className="w-6 h-6 text-yellow-500 mb-1" />
           <span className="text-xl font-black text-text-primary tabular-nums">
-            {profile?.level ?? 1}
+            {profile?.currentLevel ?? 1}
           </span>
           <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider">Level</span>
         </div>
