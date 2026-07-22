@@ -35,3 +35,12 @@ export async function signInWithGoogle() {
 export async function signOut() {
   return firebaseSignOut(auth);
 }
+
+export async function deleteAccount() {
+  if (auth.currentUser) {
+    // Delete the Auth user
+    // Note: In a production app, we would also trigger a cloud function to delete all their Firestore documents.
+    // For now, we will just delete the auth account.
+    await import("firebase/auth").then((m) => m.deleteUser(auth.currentUser!));
+  }
+}

@@ -75,6 +75,21 @@ export async function updateUserXP(
   });
 }
 
+export async function updateUserSettings(
+  userId: string,
+  settings: Partial<UserProfile["settings"]>
+): Promise<void> {
+  const profile = await getUserProfile(userId);
+  if (!profile) return;
+  
+  await updateDoc(doc(db, "users", userId), {
+    settings: {
+      ...profile.settings,
+      ...settings,
+    }
+  });
+}
+
 /* ─────────────────────────────────────────────
    Habit Operations
    ───────────────────────────────────────────── */

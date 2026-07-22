@@ -15,8 +15,10 @@ export interface UserProfile {
 
 export interface UserSettings {
   reducedMotion: boolean;
+  hardcoreMode?: boolean;
 }
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
   reducedMotion: false,
+  hardcoreMode: true,
 };

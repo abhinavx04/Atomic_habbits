@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import type { Habit } from "@/types";
 import { SPRING_SNAPPY } from "@/animations/springs";
 
+import { useAuth } from "@/providers/auth-provider";
+
 interface HabitCardProps {
   habit: Habit;
   isCompleted: boolean;
@@ -21,11 +23,18 @@ export function HabitCard({
   xpGained,
 }: HabitCardProps) {
   const [showConfirm, setShowConfirm] = useState(false);
+  const { profile } = useAuth();
+  const isHardcore = profile?.settings?.hardcoreMode ?? true;
 
   const handleToggleClick = () => {
     if (!isCompleted) {
-      // Trigger hardcore mode confirmation when trying to complete
-      setShowConfirm(true);
+      if (isHardcore) {
+        // Trigger hardcore mode confirmation when trying to complete
+        setShowConfirm(true);
+      } else {
+        // Instant completion if hardcore mode is off
+        onToggle();
+      }
     } else {
       // Unchecking instantly revokes completion and XP
       onToggle();

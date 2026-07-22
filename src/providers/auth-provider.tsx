@@ -11,7 +11,8 @@ import {
 import type { ReactNode } from "react";
 import type { User } from "firebase/auth";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "@/lib/firebase/config";
+import { doc, onSnapshot } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase/config";
 import { getUserProfile, createUserProfile } from "@/lib/firebase/firestore";
 import type { UserProfile } from "@/types";
 
@@ -22,6 +23,7 @@ interface AuthContextValue {
   profile: UserProfile | null;
   state: AuthState;
   refreshProfile: () => Promise<void>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -37,24 +39,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setProfile(p);
   }, [user]);
 
+  const logout = useCallback(async () => {
+    await auth.signOut();
+  }, []);
+
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        setUser(firebaseUser);
-
-        let userProfile = await getUserProfile(firebaseUser.uid);
-
+    let unsubscribeProfile: () => void;
+    
+    const unsubscribeAuth = onAuthStateChanged(auth, async (currentUser) => {
+      setUser(currentUser);
+      
+      if (currentUser) {
+        // Ensure profile exists
+        let userProfile = await getUserProfile(currentUser.uid);
         if (!userProfile) {
-          await createUserProfile(firebaseUser.uid, {
-            displayName: firebaseUser.displayName ?? "Explorer",
-            email: firebaseUser.email ?? "",
-            photoURL: firebaseUser.photoURL,
+          await createUserProfile(currentUser.uid, {
+            displayName: currentUser.displayName ?? "Explorer",
+            email: currentUser.email ?? "",
+            photoURL: currentUser.photoURL,
           });
-          userProfile = await getUserProfile(firebaseUser.uid);
         }
 
-        setProfile(userProfile);
-        setState("authenticated");
+        // Subscribe to user profile in real-time
+        const userRef = doc(db, 'users', currentUser.uid);
+        unsubscribeProfile = onSnapshot(userRef, (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data() as UserProfile;
+            setProfile(data);
+          } else {
+            setProfile(null);
+          }
+          setState("authenticated");
+        });
       } else {
         setUser(null);
         setProfile(null);
@@ -62,12 +78,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     });
 
-    return unsubscribe;
+    return () => {
+      unsubscribeAuth();
+      if (unsubscribeProfile) unsubscribeProfile();
+    };
   }, []);
 
   const value = useMemo(
-    () => ({ user, profile, state, refreshProfile }),
-    [user, profile, state, refreshProfile],
+    () => ({ user, profile, state, refreshProfile, logout }),
+    [user, profile, state, refreshProfile, logout],
   );
 
   return <AuthContext value={value}>{children}</AuthContext>;
