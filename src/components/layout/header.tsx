@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
 
 const NAV_ITEMS = [
-  { label: "Home", href: "/", icon: Home },
+  { label: "Home", href: ROUTES.dashboard, icon: Home },
   { label: "Performance", href: "/performance", icon: TrendingUp },
   { label: "Community", href: "/community", icon: Users },
   { label: "Reflections", href: "/reflections", icon: BookOpen },
