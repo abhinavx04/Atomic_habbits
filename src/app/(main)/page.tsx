@@ -37,48 +37,50 @@ export default function HomePage() {
   }
 
   return (
-    <motion.div
-      variants={fadeIn}
-      initial="initial"
-      animate="animate"
-      className="pointer-events-auto w-full"
-    >
-      {/* Welcome & Instructions */}
-      <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-text-primary mb-2">
-          Every day is a level.
-        </h1>
-        <p className="text-text-secondary text-sm">
-          Click on a date in the calendar below to log your habits and level up your identity!
-        </p>
-      </div>
+    <>
+      <motion.div
+        variants={fadeIn}
+        initial="initial"
+        animate="animate"
+        className="pointer-events-auto w-full"
+      >
+        {/* Welcome & Instructions */}
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold text-text-primary mb-2">
+            Every day is a level.
+          </h1>
+          <p className="text-text-secondary text-sm">
+            Click on a date in the calendar below to log your habits and level up your identity!
+          </p>
+        </div>
 
-      {/* Stats */}
-      <div className="mb-10">
-        <StatsBar
-          streak={profile?.currentStreak ?? 0}
-          level={profile?.currentLevel ?? 1}
-          totalXP={profile?.totalXP ?? 0}
-        />
-      </div>
+        {/* Stats */}
+        <div className="mb-10">
+          <StatsBar
+            streak={profile?.currentStreak ?? 0}
+            level={profile?.currentLevel ?? 1}
+            totalXP={profile?.totalXP ?? 0}
+          />
+        </div>
 
-      {/* Calendar */}
-      <div className="flex flex-col gap-6">
-        <CalendarHeader
-          year={year}
-          month={month}
-          onPrevMonth={handlePrevMonth}
-          onNextMonth={handleNextMonth}
-        />
+        {/* Calendar */}
+        <div className="flex flex-col gap-6">
+          <CalendarHeader
+            year={year}
+            month={month}
+            onPrevMonth={handlePrevMonth}
+            onNextMonth={handleNextMonth}
+          />
 
-        {isLoading ? (
-          <div className="flex h-64 items-center justify-center">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-          </div>
-        ) : (
-          <CalendarGrid year={year} month={month} daysData={daysData} />
-        )}
-      </div>
-    </motion.div>
+          {isLoading ? (
+            <div className="flex h-64 items-center justify-center">
+              <div className="h-5 w-5 animate-spin rounded-full border-2 border-accent border-t-transparent" />
+            </div>
+          ) : (
+            <CalendarGrid year={year} month={month} daysData={daysData} />
+          )}
+        </div>
+      </motion.div>
+    </>
   );
 }

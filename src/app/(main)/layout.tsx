@@ -10,6 +10,8 @@ import { useEffect } from "react";
 import { LeftSidebar } from "@/components/layout/left-sidebar";
 import { RightSidebar } from "@/components/layout/right-sidebar";
 
+import { HabitArchitect } from "@/components/ai/habit-architect";
+
 export default function MainLayout({
   children,
 }: {
@@ -42,6 +44,7 @@ export default function MainLayout({
           <RightSidebar />
         </div>
       </div>
+      <HabitArchitect />
     </div>
   );
 }
