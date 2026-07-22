@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, use } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 import { useAuth } from "@/providers/auth-provider";
 import { useHabits } from "@/hooks/use-habits";
 import { useDayData } from "@/hooks/use-day-data";
@@ -11,7 +11,7 @@ import { Speedometer } from "@/components/speedometer/speedometer";
 import { HabitCard } from "@/components/habits/habit-card";
 import { BadHabitCard } from "@/components/habits/bad-habit-card";
 import { ReflectionInput } from "@/components/reflection/reflection-input";
-import { FloatingAddButton } from "@/components/layout/floating-add-button";
+
 import { AddHabitSheet } from "@/components/habits/add-habit-sheet";
 import {
   toggleHabitCompletion,
@@ -189,24 +189,36 @@ export default function DayPage({ params }: DayPageProps) {
       className="mx-auto max-w-md px-4 pb-24 pt-4"
     >
       {/* Back + Date Header */}
-      <div className="mb-8 flex items-center gap-3">
-        <button
-          onClick={() => router.back()}
-          className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors"
-          aria-label="Go back"
-        >
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <div>
-          <h1 className="text-lg font-semibold text-text-primary">
-            {isDayToday ? "Today" : formatDayHeader(date)}
-          </h1>
-          {isDayToday ? (
-            <p className="text-[13px] text-text-tertiary">
-              {formatDayHeader(date)}
-            </p>
-          ) : null}
+      <div className="mb-8 flex flex-row items-center justify-between">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => router.back()}
+            className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors"
+            aria-label="Go back"
+          >
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <div>
+            <h1 className="text-lg font-semibold text-text-primary">
+              {isDayToday ? "Today" : formatDayHeader(date)}
+            </h1>
+            {isDayToday ? (
+              <p className="text-[13px] text-text-tertiary">
+                {formatDayHeader(date)}
+              </p>
+            ) : null}
+          </div>
         </div>
+        {isDayToday ? (
+          <button 
+            onClick={() => setIsAddOpen(true)}
+            className="flex items-center gap-2 rounded-full bg-accent text-bg px-4 py-2 text-sm font-bold shadow-md shadow-accent/20 hover:scale-105 transition-transform"
+          >
+            <Plus className="w-4 h-4" />
+            <span className="hidden sm:inline">Add Habit</span>
+            <span className="sm:hidden">Add</span>
+          </button>
+        ) : null}
       </div>
 
       {/* Speedometer */}
@@ -277,10 +289,7 @@ export default function DayPage({ params }: DayPageProps) {
         />
       </section>
 
-      {/* FAB */}
-      {isDayToday ? (
-        <FloatingAddButton onClick={() => setIsAddOpen(true)} />
-      ) : null}
+
 
       {/* Add Habit Sheet */}
       <AddHabitSheet
