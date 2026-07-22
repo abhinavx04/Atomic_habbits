@@ -215,16 +215,23 @@ export async function toggleHabitCompletion(
     totalBadOccurrences,
   );
 
-  let xpGained = 0;
+  let xpDelta = 0;
   if (isCompleting) {
-    xpGained = habit.xpReward;
+    xpDelta = habit.xpReward;
     if (completedGoodCount === goodHabits.length && goodHabits.length > 0) {
       const { XP_ALL_HABITS_BONUS } = await import("@/constants/xp");
-      xpGained += XP_ALL_HABITS_BONUS;
+      xpDelta += XP_ALL_HABITS_BONUS;
+    }
+  } else {
+    xpDelta = -habit.xpReward;
+    // If they were at full completion and unchecking this habit broke the combo, revoke the bonus
+    if (completedGoodCount === goodHabits.length - 1 && goodHabits.length > 0) {
+      const { XP_ALL_HABITS_BONUS } = await import("@/constants/xp");
+      xpDelta -= XP_ALL_HABITS_BONUS;
     }
   }
 
-  const totalXpEarned = (dayData?.xpEarned ?? 0) + xpGained;
+  const totalXpEarned = Math.max(0, (dayData?.xpEarned ?? 0) + xpDelta);
 
   const batch = writeBatch(db);
   const dayRef = doc(db, "users", userId, "days", dateKey);
@@ -248,22 +255,21 @@ export async function toggleHabitCompletion(
     });
   }
 
-  if (xpGained > 0) {
-    const userRef = doc(db, "users", userId);
-    const profile = await getUserProfile(userId);
-    if (profile) {
-      const newTotalXP = profile.totalXP + xpGained;
-      batch.update(userRef, {
-        totalXP: newTotalXP,
-        currentLevel: calculateLevel(newTotalXP),
-        lastActiveDate: dateKey,
-      });
-    }
+  // Ensure we don't drop XP below 0
+  const userRef = doc(db, "users", userId);
+  const profile = await getUserProfile(userId);
+  if (profile) {
+    const newTotalXP = Math.max(0, profile.totalXP + xpDelta);
+    batch.update(userRef, {
+      totalXP: newTotalXP,
+      currentLevel: calculateLevel(newTotalXP),
+      lastActiveDate: dateKey,
+    });
   }
 
   await batch.commit();
 
-  return { xpGained, newMomentum };
+  return { xpGained: xpDelta, newMomentum };
 }
 
 export async function recordBadHabit(

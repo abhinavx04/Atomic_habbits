@@ -3,7 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Only allow users to read/write their own data
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
       
       // Allow access to subcollections
       match /habits/{habitId} {
@@ -13,6 +14,19 @@ service cloud.firestore {
       match /days/{dayId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
       }
+    // Forum rules
+    match /posts/{postId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.authorId == request.auth.uid;
+      allow update: if request.auth != null; // Allows anyone to upvote or add comments
+      allow delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    }
+    
+    match /comments/{commentId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.authorId == request.auth.uid;
+      allow update: if request.auth != null; // Allows anyone to upvote
+      allow delete: if request.auth != null && resource.data.authorId == request.auth.uid;
     }
   }
 }
