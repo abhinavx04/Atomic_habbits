@@ -42,7 +42,7 @@ export function Speedometer({ momentum, className }: SpeedometerProps) {
   const needleRotation = useTransform(
     springValue,
     [0, 100],
-    [START_ANGLE, END_ANGLE],
+    [-90, 90],
   );
 
   const displayValue = useTransform(springValue, (v) => Math.round(v));
@@ -86,35 +86,42 @@ export function Speedometer({ momentum, className }: SpeedometerProps) {
         <motion.path
           d={arcPath}
           fill="none"
-          stroke="hsl(40, 95%, 58%)"
+          stroke="var(--color-accent)"
           strokeWidth={STROKE_WIDTH}
           strokeLinecap="round"
           strokeDasharray={ARC_LENGTH}
           style={{ strokeDashoffset: useTransform(progressLength, (v) => ARC_LENGTH - v) }}
         />
 
-        {/* Needle */}
-        <motion.line
-          x1={CENTER}
-          y1={CENTER}
-          x2={CENTER}
-          y2={CENTER - RADIUS + 24}
-          stroke="hsl(0, 0%, 93%)"
-          strokeWidth={2}
-          strokeLinecap="round"
+        {/* Glowing Needle Group */}
+        <motion.g
           style={{
             transformOrigin: `${CENTER}px ${CENTER}px`,
             rotate: needleRotation,
           }}
-        />
-
-        {/* Center dot */}
-        <circle
-          cx={CENTER}
-          cy={CENTER}
-          r={4}
-          fill="hsl(0, 0%, 93%)"
-        />
+        >
+          {/* Subtle Glow */}
+          <polygon
+            points={`${CENTER - 3},${CENTER} ${CENTER + 3},${CENTER} ${CENTER},${CENTER - RADIUS + 15}`}
+            fill="var(--color-accent)"
+            opacity={0.3}
+            filter="blur(4px)"
+          />
+          {/* Sharp Needle */}
+          <polygon
+            points={`${CENTER - 2},${CENTER} ${CENTER + 2},${CENTER} ${CENTER},${CENTER - RADIUS + 10}`}
+            fill="var(--color-accent)"
+          />
+          {/* Center Hub */}
+          <circle
+            cx={CENTER}
+            cy={CENTER}
+            r={6}
+            fill="var(--color-bg)"
+            stroke="var(--color-accent)"
+            strokeWidth={3}
+          />
+        </motion.g>
       </svg>
 
       {/* Score display */}
