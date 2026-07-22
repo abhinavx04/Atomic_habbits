@@ -6,7 +6,7 @@ import { useAuth } from "@/providers/auth-provider";
 import { useCalendarData } from "@/hooks/use-calendar-data";
 import { CalendarHeader } from "@/components/calendar/calendar-header";
 import { CalendarGrid } from "@/components/calendar/calendar-grid";
-import { StatsBar } from "@/components/calendar/stats-bar";
+
 import { fadeIn } from "@/animations/variants";
 import { LeftSidebar } from "@/components/layout/left-sidebar";
 import { RightSidebar } from "@/components/layout/right-sidebar";
@@ -53,14 +53,7 @@ export default function HomePage() {
         </p>
       </div>
 
-      {/* Stats */}
-      <div className="mb-10">
-        <StatsBar
-          streak={profile?.currentStreak ?? 0}
-          level={profile?.currentLevel ?? 1}
-          totalXP={profile?.totalXP ?? 0}
-        />
-      </div>
+
 
       {/* Calendar */}
       <div className="flex flex-col gap-6">
