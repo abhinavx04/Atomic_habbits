@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM — Atomic Habits
+   
+   One accent color. Everything else monochrome. Dark mode first.
+   Inspired by Linear, Arc Browser, Nothing OS.
+   ============================================================ */
+
+@theme {
+  /* ── Typography ── */
+  --font-sans: var(--font-inter);
+
+  /* ── Accent: Warm Amber Gold ── */
+  --color-accent: hsl(40, 95%, 58%);
+  --color-accent-dim: hsl(40, 50%, 18%);
+  --color-accent-glow: hsl(40, 100%, 70%);
+  --color-accent-muted: hsl(40, 40%, 40%);
+
+  /* ── Surfaces ── */
+  --color-bg: hsl(0, 0%, 5%);
+  --color-surface: hsl(0, 0%, 8%);
+  --color-surface-hover: hsl(0, 0%, 11%);
+  --color-surface-active: hsl(0, 0%, 14%);
+  --color-surface-elevated: hsl(0, 0%, 10%);
+
+  /* ── Borders ── */
+  --color-border: hsl(0, 0%, 14%);
+  --color-border-subtle: hsl(0, 0%, 10%);
+
+  /* ── Text ── */
+  --color-text-primary: hsl(0, 0%, 93%);
+  --color-text-secondary: hsl(0, 0%, 55%);
+  --color-text-tertiary: hsl(0, 0%, 35%);
+
+  /* ── Semantic ── */
+  --color-danger: hsl(0, 65%, 55%);
+  --color-danger-dim: hsl(0, 40%, 15%);
+  --color-success: hsl(145, 65%, 42%);
+  --color-success-dim: hsl(145, 40%, 12%);
+
+  /* ── Spacing scale (4px base) - removed to preserve Tailwind defaults ── */
+
+  /* ── Border Radius ── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+}
+
+/* ── Base Styles ── */
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Focus Ring ── */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Scrollbar (subtle) ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(0, 0%, 20%);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(0, 0%, 30%);
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--color-accent-dim);
+  color: var(--color-accent);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

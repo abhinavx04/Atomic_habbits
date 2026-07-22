@@ -1,0 +1,72 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "motion/react";
+import { useAuth } from "@/providers/auth-provider";
+import { useCalendarData } from "@/hooks/use-calendar-data";
+import { CalendarHeader } from "@/components/calendar/calendar-header";
+import { CalendarGrid } from "@/components/calendar/calendar-grid";
+import { StatsBar } from "@/components/calendar/stats-bar";
+import { fadeIn } from "@/animations/variants";
+
+export default function HomePage() {
+  const { profile } = useAuth();
+  const now = new Date();
+  const [year, setYear] = useState(now.getFullYear());
+  const [month, setMonth] = useState(now.getMonth());
+  const { daysData, isLoading } = useCalendarData(year, month);
+
+  function handlePrevMonth() {
+    if (month === 0) {
+      setMonth(11);
+      setYear((y) => y - 1);
+    } else {
+      setMonth((m) => m - 1);
+    }
+  }
+
+  function handleNextMonth() {
+    if (month === 11) {
+      setMonth(0);
+      setYear((y) => y + 1);
+    } else {
+      setMonth((m) => m + 1);
+    }
+  }
+
+  return (
+    <motion.div
+      variants={fadeIn}
+      initial="initial"
+      animate="animate"
+      className="mx-auto max-w-md px-4 py-8"
+    >
+      {/* Stats */}
+      <div className="mb-10">
+        <StatsBar
+          streak={profile?.currentStreak ?? 0}
+          level={profile?.currentLevel ?? 1}
+          totalXP={profile?.totalXP ?? 0}
+        />
+      </div>
+
+      {/* Calendar */}
+      <div className="flex flex-col gap-6">
+        <CalendarHeader
+          year={year}
+          month={month}
+          onPrevMonth={handlePrevMonth}
+          onNextMonth={handleNextMonth}
+        />
+
+        {isLoading ? (
+          <div className="flex h-64 items-center justify-center">
+            <div className="h-5 w-5 animate-spin rounded-full border-2 border-accent border-t-transparent" />
+          </div>
+        ) : (
+          <CalendarGrid year={year} month={month} daysData={daysData} />
+        )}
+      </div>
+    </motion.div>
+  );
+}
