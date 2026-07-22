@@ -31,7 +31,7 @@ export default function LoginPage() {
     setError("");
     try {
       await signInWithEmail(data.email, data.password);
-      router.push(ROUTES.home);
+      router.push(ROUTES.dashboard);
     } catch {
       setError("Invalid email or password. Please try again.");
     }
@@ -42,7 +42,7 @@ export default function LoginPage() {
     setIsGoogleLoading(true);
     try {
       await signInWithGoogle();
-      router.push(ROUTES.home);
+      router.push(ROUTES.dashboard);
     } catch {
       setError("Google sign-in failed. Please try again.");
     } finally {

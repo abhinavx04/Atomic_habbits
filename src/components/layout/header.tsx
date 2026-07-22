@@ -38,10 +38,13 @@ export function Header() {
               <Menu className="h-5 w-5" />
             </button>
             <Link
-              href={ROUTES.home}
-              className="text-[15px] font-semibold tracking-tight text-text-primary"
+              href={ROUTES.dashboard}
+              className="flex items-center gap-2 group"
             >
-              {SITE_CONFIG.name}
+              <div className="w-7 h-7 rounded-[6px] flex items-center justify-center overflow-hidden border border-border group-hover:border-accent/50 transition-colors">
+                <img src="/logo.jpg" alt="Logo" className="w-full h-full object-cover" />
+              </div>
+              <span className="text-[15px] font-semibold tracking-tight text-text-primary hidden sm:inline">Atomic Habits</span>
             </Link>
           </div>
 

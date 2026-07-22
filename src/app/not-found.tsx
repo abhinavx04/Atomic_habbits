@@ -14,8 +14,8 @@ export default function NotFound() {
         </p>
       </div>
       <Link
-        href={ROUTES.home}
-        className="rounded-[var(--radius-md)] bg-surface border border-border px-4 py-2 text-sm text-text-primary hover:bg-surface-hover transition-colors"
+        href={ROUTES.dashboard}
+        className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-gray-200"
       >
         Go home
       </Link>

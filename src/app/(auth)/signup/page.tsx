@@ -30,7 +30,7 @@ export default function SignupPage() {
     setError("");
     try {
       await signUpWithEmail(data.email, data.password, data.displayName);
-      router.push(ROUTES.home);
+      router.push(ROUTES.dashboard);
     } catch {
       setError("Could not create account. Email may already be in use.");
     }
