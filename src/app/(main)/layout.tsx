@@ -38,7 +38,7 @@ export default function MainLayout({
       <div className="relative flex-1">
         <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-start gap-8 px-4 lg:grid-cols-[220px_1fr] xl:grid-cols-[220px_1fr_280px] 2xl:grid-cols-[260px_1fr_320px] lg:px-8 xl:px-12 py-8">
           <LeftSidebar />
-          <main className="relative z-10 w-full max-w-xl mx-auto flex-1">{children}</main>
+          <main className="relative z-10 w-full max-w-3xl mx-auto flex-1">{children}</main>
           <RightSidebar />
         </div>
       </div>

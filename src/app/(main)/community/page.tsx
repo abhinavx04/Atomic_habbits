@@ -180,9 +180,9 @@ export default function CommunityPage() {
         )}
       </AnimatePresence>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-        {/* Feed - Takes up 2 columns on large screens */}
-        <motion.div variants={fadeIn} className="lg:col-span-2 flex flex-col gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 items-start">
+        {/* Feed - Takes up 2 columns on extra large screens */}
+        <motion.div variants={fadeIn} className="xl:col-span-2 flex flex-col gap-4">
           <h2 className="text-xl font-bold text-text-primary mb-2 flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-accent" />
             Discussion Feed
