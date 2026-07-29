@@ -12,11 +12,13 @@ import { ApplyTemplateDialog } from "@/components/templates/apply-template-dialo
 import { CreateTemplateModal } from "@/components/templates/create-template-modal";
 import { ActiveTemplatePill } from "@/components/templates/active-template-pill";
 import { ActivationOverlay } from "@/components/templates/activation-overlay";
+import { CommitmentContractModal } from "@/components/onboarding/commitment-contract-modal";
 import {
   createCustomTemplate,
   duplicateTemplate,
 } from "@/lib/firebase/templates";
 import { useAuth } from "@/providers/auth-provider";
+import { useOnboarding } from "@/providers/onboarding-provider";
 import { fadeIn, staggerContainer, staggerItem } from "@/animations/variants";
 import { getTodayKey } from "@/lib/date";
 import { ROUTES } from "@/config/site";
@@ -38,6 +40,7 @@ const FILTER_TABS: { value: FilterTab; label: string }[] = [
 export default function TemplatesPage() {
   const router = useRouter();
   const { user } = useAuth();
+  const { currentStep, completeStep, finishOnboarding } = useOnboarding();
   const { templates, isLoading, refetch } = useTemplates();
   const {
     activeTemplates,
@@ -54,6 +57,9 @@ export default function TemplatesPage() {
   const [isActivationPlaying, setIsActivationPlaying] = useState(false);
   const [activeFilter, setActiveFilter] = useState<FilterTab>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  
+  // Store activation params if intercepted by onboarding contract
+  const [pendingActivation, setPendingActivation] = useState<{ mode: ApplyMode; scope: ApplyScope } | null>(null);
 
   const handleSelectTemplate = useCallback((template: Template) => {
     setSelectedTemplate(template);
@@ -66,15 +72,33 @@ export default function TemplatesPage() {
         await deactivate(template.id);
       } else {
         setSelectedTemplate(template);
-        setIsApplyOpen(true);
+        
+        // If we are in onboarding, skip the Apply Dialog and go straight to the Contract
+        if (currentStep === "ACTIVATE_TEMPLATE" || currentStep === "CONTRACT") {
+          setPendingActivation({ mode: "replace", scope: "both" });
+          setIsDetailOpen(false);
+          // completeStep is handled by the overlay click
+        } else {
+          setIsApplyOpen(true);
+        }
       }
     },
-    [isActive, deactivate]
+    [isActive, deactivate, currentStep]
   );
 
   const handleApply = useCallback(
     async (mode: ApplyMode, scope: ApplyScope) => {
       if (!selectedTemplate) return;
+      
+      // If we are in the middle of onboarding, intercept!
+      if (currentStep === "ACTIVATE_TEMPLATE") {
+        setPendingActivation({ mode, scope });
+        setIsApplyOpen(false);
+        setIsDetailOpen(false);
+        completeStep("ACTIVATE_TEMPLATE"); // Move to CONTRACT
+        return;
+      }
+
       setIsApplying(true);
       try {
         // Fire backend + close modals simultaneously
@@ -92,14 +116,34 @@ export default function TemplatesPage() {
         setIsApplying(false);
       }
     },
-    [selectedTemplate, activate, router]
+    [selectedTemplate, activate, router, currentStep, completeStep]
   );
+
+  const handleSignContract = useCallback(async () => {
+    if (!selectedTemplate || !pendingActivation) return;
+    setIsApplying(true);
+    try {
+      await activate(selectedTemplate, pendingActivation.mode, pendingActivation.scope);
+      setPendingActivation(null);
+      
+      const todayRoute = ROUTES.day(getTodayKey());
+      router.prefetch(todayRoute);
+      
+      // We trigger the cinematic overlay, but we don't finish onboarding UNTIL it completes.
+      setIsActivationPlaying(true);
+    } finally {
+      setIsApplying(false);
+    }
+  }, [selectedTemplate, pendingActivation, activate, router]);
 
   const handleActivationComplete = useCallback(() => {
     setIsActivationPlaying(false);
+    if (currentStep === "CONTRACT") {
+      finishOnboarding();
+    }
     const todayRoute = ROUTES.day(getTodayKey());
     router.push(todayRoute);
-  }, [router]);
+  }, [router, currentStep, finishOnboarding]);
 
   const handleDuplicate = useCallback(
     async () => {
@@ -260,8 +304,12 @@ export default function TemplatesPage() {
           animate="animate"
           className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
-          {filteredTemplates.map((template) => (
-            <motion.div key={template.id} variants={staggerItem}>
+          {filteredTemplates.map((template, index) => (
+            <motion.div 
+              key={template.id} 
+              variants={staggerItem}
+              data-onboarding-target={index === 0 ? "template-card-0" : undefined}
+            >
               <TemplateCard
                 template={template}
                 isActive={isActive(template.id)}
@@ -305,6 +353,13 @@ export default function TemplatesPage() {
       <ActivationOverlay
         isActive={isActivationPlaying}
         onComplete={handleActivationComplete}
+      />
+
+      {/* Commitment Contract (Onboarding Only) */}
+      <CommitmentContractModal
+        isOpen={currentStep === "CONTRACT" && !isActivationPlaying}
+        onSign={handleSignContract}
+        isLoading={isApplying}
       />
     </motion.div>
   );

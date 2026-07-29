@@ -33,6 +33,7 @@ export function LeftSidebar() {
               <Link
                 key={item.href}
                 href={item.href}
+                data-onboarding-target={item.label === "Templates" ? "sidebar-templates" : undefined}
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 rounded-[var(--radius-md)] text-sm font-medium transition-all",
                   isActive

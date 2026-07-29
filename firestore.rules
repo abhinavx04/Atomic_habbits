@@ -1,12 +1,13 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only allow users to read/write their own data
+    
+    // ── USER DATA ──
+    // Only allow users to read/write their own data and subcollections
     match /users/{userId} {
       allow read: if request.auth != null;
       allow write: if request.auth != null && request.auth.uid == userId;
       
-      // Allow access to subcollections
       match /habits/{habitId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
       }
@@ -22,7 +23,9 @@ service cloud.firestore {
       match /activeTemplates/{templateId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
       }
-    // Forum rules
+    } // <- Closing bracket for /users/{userId}
+
+    // ── FORUM / COMMUNITY ──
     match /posts/{postId} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && request.resource.data.authorId == request.auth.uid;

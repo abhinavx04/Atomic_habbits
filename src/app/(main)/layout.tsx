@@ -9,6 +9,7 @@ import { useEffect } from "react";
 
 import { LeftSidebar } from "@/components/layout/left-sidebar";
 import { RightSidebar } from "@/components/layout/right-sidebar";
+import { OnboardingOverlay } from "@/components/onboarding/onboarding-overlay";
 
 export default function MainLayout({
   children,
@@ -42,6 +43,7 @@ export default function MainLayout({
           <RightSidebar />
         </div>
       </div>
+      <OnboardingOverlay />
     </div>
   );
 }

@@ -169,6 +169,7 @@ export function TemplateDetailModal({
               <Button
                 variant={isActive ? "ghost" : "primary"}
                 size="md"
+                data-onboarding-target={!isActive ? "activate-btn" : undefined}
                 className={cn(
                   "flex-1 font-bold",
                   !isActive && "shadow-md"
