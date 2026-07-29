@@ -131,6 +131,8 @@ export default function TemplatesPage() {
       
       // We trigger the cinematic overlay, but we don't finish onboarding UNTIL it completes.
       setIsActivationPlaying(true);
+    } catch (error: any) {
+      console.error(error);
     } finally {
       setIsApplying(false);
     }
@@ -309,6 +311,7 @@ export default function TemplatesPage() {
               key={template.id} 
               variants={staggerItem}
               data-onboarding-target={index === 0 ? "template-card-0" : undefined}
+              onClick={() => handleSelectTemplate(template)}
             >
               <TemplateCard
                 template={template}
