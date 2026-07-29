@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Trash2 } from "lucide-react";
 import { HabitCheckbox } from "./habit-checkbox";
 import { cn } from "@/lib/utils";
 import type { Habit } from "@/types";
@@ -13,6 +14,7 @@ interface HabitCardProps {
   habit: Habit;
   isCompleted: boolean;
   onToggle: () => void;
+  onDelete?: () => void;
   xpGained?: number;
 }
 
@@ -20,6 +22,7 @@ export function HabitCard({
   habit,
   isCompleted,
   onToggle,
+  onDelete,
   xpGained,
 }: HabitCardProps) {
   const [showConfirm, setShowConfirm] = useState(false);
@@ -57,7 +60,7 @@ export function HabitCard({
         whileTap={showConfirm ? {} : { scale: 0.98 }}
         transition={{ type: "spring", ...SPRING_SNAPPY }}
         className={cn(
-          "relative flex items-center gap-4 rounded-[var(--radius-lg)] border p-4 transition-colors",
+          "group relative flex items-center gap-4 rounded-[var(--radius-lg)] border p-4 transition-colors",
           isCompleted
             ? "border-accent/20 bg-accent/[0.04]"
             : "border-border bg-surface hover:bg-surface-hover",
@@ -96,6 +99,20 @@ export function HabitCard({
             </motion.span>
           ) : null}
         </AnimatePresence>
+
+        {/* Delete Button */}
+        {onDelete && !isCompleted ? (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete();
+            }}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-tertiary sm:opacity-0 sm:group-hover:opacity-100 opacity-100 hover:bg-danger-dim hover:text-danger transition-all focus:opacity-100"
+            aria-label={`Delete ${habit.title}`}
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
+        ) : null}
       </motion.div>
 
       {/* Accountability Modal overlay */}

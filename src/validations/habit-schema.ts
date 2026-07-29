@@ -7,8 +7,9 @@ export const habitSchema = z.object({
     .max(100, "Title must be under 100 characters"),
   identity: z
     .string()
-    .min(1, "Identity statement is required")
-    .max(200, "Keep it concise"),
+    .max(200, "Keep it concise")
+    .optional()
+    .default(""),
   reward: z.string().max(200, "Keep it concise").default(""),
   cue: z.string().max(200, "Keep it concise").default(""),
   minimumVersion: z.string().max(200, "Keep it concise").default(""),

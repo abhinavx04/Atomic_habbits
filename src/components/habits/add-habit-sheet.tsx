@@ -99,37 +99,13 @@ export function AddHabitSheet({
           }
           error={errors.title?.message as string | undefined}
           {...register("title")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              handleSubmit(onFormSubmit)();
+            }
+          }}
         />
-
-        <Input
-          label="Identity"
-          placeholder="I am someone who..."
-          error={errors.identity?.message as string | undefined}
-          {...register("identity")}
-        />
-
-        {habitType === "good" ? (
-          <>
-            <Input
-              label="Minimum version (optional)"
-              placeholder="e.g., Meditate for 1 minute"
-              error={errors.minimumVersion?.message as string | undefined}
-              {...register("minimumVersion")}
-            />
-            <Input
-              label="Reward (optional)"
-              placeholder="e.g., Feel calm and centered"
-              error={errors.reward?.message as string | undefined}
-              {...register("reward")}
-            />
-            <Input
-              label="Cue (optional)"
-              placeholder="e.g., After my morning coffee"
-              error={errors.cue?.message as string | undefined}
-              {...register("cue")}
-            />
-          </>
-        ) : null}
 
         <div className="mt-2 flex gap-3">
           <Button

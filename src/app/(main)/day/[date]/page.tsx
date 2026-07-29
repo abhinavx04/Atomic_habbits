@@ -177,6 +177,20 @@ export default function DayPage({ params }: DayPageProps) {
     [user, refetchHabits],
   );
 
+  const handleDeleteHabit = useCallback(
+    async (habitId: string) => {
+      if (!user) return;
+      try {
+        const { deleteHabit } = await import("@/lib/firebase/firestore");
+        await deleteHabit(user.uid, habitId);
+        await refetchHabits();
+      } catch (error) {
+        console.error("Failed to delete habit:", error);
+      }
+    },
+    [user, refetchHabits]
+  );
+
   if (habitsLoading || dayLoading) {
     return <LoadingScreen />;
   }
@@ -244,6 +258,7 @@ export default function DayPage({ params }: DayPageProps) {
                   habit={habit}
                   isCompleted={completedHabits.includes(habit.id)}
                   onToggle={() => handleToggleHabit(habit.id)}
+                  onDelete={() => handleDeleteHabit(habit.id)}
                   xpGained={xpAnimations[habit.id]}
                 />
               </motion.div>

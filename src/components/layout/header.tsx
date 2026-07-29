@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation";
 import { useAuth } from "@/providers/auth-provider";
 import { signOut } from "@/lib/firebase/auth";
 import { ROUTES, SITE_CONFIG } from "@/config/site";
-import { LogOut, User, Menu, X, Home, TrendingUp, Users, BookOpen, Settings } from "lucide-react";
+import { LogOut, User, Menu, X, Home, Layers, TrendingUp, Users, BookOpen, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
 
 const NAV_ITEMS = [
   { label: "Home", href: ROUTES.dashboard, icon: Home },
+  { label: "Templates", href: ROUTES.templates, icon: Layers },
   { label: "Performance", href: "/performance", icon: TrendingUp },
   { label: "Community", href: "/community", icon: Users },
   { label: "Reflections", href: "/reflections", icon: BookOpen },

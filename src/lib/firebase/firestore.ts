@@ -128,10 +128,7 @@ export async function deleteHabit(
   userId: string,
   habitId: string,
 ): Promise<void> {
-  await updateDoc(doc(db, "users", userId, "habits", habitId), {
-    isActive: false,
-    updatedAt: serverTimestamp(),
-  });
+  await deleteDoc(doc(db, "users", userId, "habits", habitId));
 }
 
 /* ─────────────────────────────────────────────

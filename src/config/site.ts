@@ -8,6 +8,7 @@ export const SITE_CONFIG = {
 export const ROUTES = {
   home: "/",
   dashboard: "/dashboard",
+  templates: "/templates",
   login: "/login",
   signup: "/signup",
   day: (date: string) => `/day/${date}` as const,

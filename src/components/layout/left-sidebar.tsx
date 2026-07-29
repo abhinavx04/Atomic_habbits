@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Home, TrendingUp, Users, BookOpen, Settings } from "lucide-react";
+import { Home, Layers, TrendingUp, Users, BookOpen, Settings } from "lucide-react";
 import { ROUTES } from "@/config/site";
 
 const NAV_ITEMS = [
   { label: "Home", href: ROUTES.dashboard, icon: Home },
+  { label: "Templates", href: ROUTES.templates, icon: Layers },
   { label: "Performance", href: "/performance", icon: TrendingUp },
   { label: "Community", href: "/community", icon: Users },
   { label: "Reflections", href: "/reflections", icon: BookOpen },
