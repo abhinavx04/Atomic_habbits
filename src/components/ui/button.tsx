@@ -1,22 +1,18 @@
 "use client";
 
 import { forwardRef } from "react";
-import { motion } from "motion/react";
+import { motion, type HTMLMotionProps } from "motion/react";
 import { cn } from "@/lib/utils";
 import { SPRING_SNAPPY } from "@/animations/springs";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
-interface ButtonProps {
+interface ButtonProps extends HTMLMotionProps<"button"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
-  disabled?: boolean;
-  type?: "button" | "submit" | "reset";
-  className?: string;
-  onClick?: () => void;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
@@ -45,6 +41,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       type = "button",
       onClick,
       children,
+      ...props
     },
     ref,
   ) {
@@ -64,6 +61,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         )}
         disabled={disabled || isLoading}
         onClick={onClick}
+        {...props}
       >
         {isLoading ? (
           <span
